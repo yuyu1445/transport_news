@@ -14,7 +14,7 @@ def mostra_info(trasporto):
         print("- Impatto ambientale: emissioni moderate, generalmente più ecologico del trasporto su strada")
         print("- Incidenti: deragliamenti o collisioni, impatto locale su infrastrutture e ambiente\n")
         emissioni = [2000, 2100, 2050]
-        incidenti = [15, 14, 16]
+        incidenti = [415, 764, 1116]
     elif trasporto == "Aereo":
         print("\n✈️ Trasporto Aereo")
         print("- Impatto ambientale: emissioni di CO2 elevate, contribuisce al cambiamento climatico")
@@ -25,7 +25,7 @@ def mostra_info(trasporto):
         print("Scelta non valida!\n")
         return
     
-    # ====== Grafico linee ======
+    # Grafico linee: emissioni vs incidenti
     anni = ["2021", "2022", "2023"]
     plt.figure(figsize=(7,5))
     plt.plot(anni, emissioni, marker="o", label="Emissioni CO2", color="green")
@@ -39,7 +39,7 @@ def mostra_info(trasporto):
 
 # ====== Menù interattivo ======
 while True:
-    print("\n===== Menù Trasporti =====")
+    print("===== Menù Trasporti =====")
     print("1. Marittimo")
     print("2. Ferroviario")
     print("3. Aereo")
@@ -58,3 +58,5 @@ while True:
         break
     else:
         print("Scelta non valida, riprova!\n")
+
+        #ciao
