@@ -1,6 +1,7 @@
 # categorie.py
 import tkinter as tk
 from incidenti_aerei import mostra_incidenti 
+from suicidi import mostra_suicidi
 
 def mostra_info_categoria(categoria):
     descrizioni = {
@@ -15,6 +16,10 @@ def mostra_info_categoria(categoria):
     if categoria == "Incidenti":
         # se scelgo Incidenti → lancio il grafico
         mostra_incidenti()
+        return
+    if categoria == "Suicidi":
+        # se scelgo Incidenti → lancio il grafico
+        mostra_suicidi()
         return
     else:
         print("Scelta non valida!\n")
@@ -36,6 +41,9 @@ def menù_categorie3():
             break
         elif scelta in map(str, range(1, len(categorie)+1)):
             categoria = categorie[int(scelta)-1]
+            mostra_info_categoria(categoria)
+        elif scelta in map(str, range(2, len(categorie)+2)):
+            categoria = categorie[int(scelta)-2]
             mostra_info_categoria(categoria)
         else:
             print("Scelta non valida, riprova!")

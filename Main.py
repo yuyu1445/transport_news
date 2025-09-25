@@ -1,7 +1,7 @@
 # trasporti.py
 import matplotlib.pyplot as plt
 from marittimo import menù_categorie  # import del menù secondario
-from ferroviaio import menù_categorie2
+from ferroviario import menù_categorie2
 from aereo import menù_categorie3
 
 def mostra_trasporto(trasporto):

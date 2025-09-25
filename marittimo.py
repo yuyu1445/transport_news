@@ -1,6 +1,7 @@
 # categorie.py
 import tkinter as tk
 from Incidenti_marittimi import mostra_incidenti# 🔗 import della funzione dal secondo file
+from suicidi import mostra_suicidi
 
 descrizioni = {
     "Incidenti": "Informazioni sugli incidenti: statistiche, prevenzione e rischi.",
@@ -15,6 +16,10 @@ def mostra_pagina(categoria):
     if categoria == "Incidenti":
         # se scelgo Incidenti → lancio il grafico
         mostra_incidenti()
+        return
+    if categoria == "Suicidi":
+        # se scelgo Incidenti → lancio il grafico
+        mostra_suicidi()
         return
 
     testo = descrizioni[categoria]
@@ -51,6 +56,9 @@ def menù_categorie():
             break
         elif scelta in map(str, range(1, len(categorie)+1)):
             categoria = categorie[int(scelta)-1]
+            mostra_pagina(categoria)
+        elif scelta in map(str, range(2, len(categorie)+2)):
+            categoria = categorie[int(scelta)-2]
             mostra_pagina(categoria)
         else:
             print("Scelta non valida, riprova!")
