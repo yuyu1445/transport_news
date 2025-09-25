@@ -1,6 +1,6 @@
 # categorie.py
 import tkinter as tk
-from Incidenti_marittimi import mostra_incidenti   # 🔗 import della funzione dal secondo file
+from Incidenti_marittimi import mostra_incidenti# 🔗 import della funzione dal secondo file
 
 descrizioni = {
     "Incidenti": "Informazioni sugli incidenti: statistiche, prevenzione e rischi.",

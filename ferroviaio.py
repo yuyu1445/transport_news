@@ -1,4 +1,6 @@
 # categorie.py
+import tkinter as tk
+from incidenti_ferroviai import mostra_incidenti
 
 def mostra_info_categoria(categoria):
     descrizioni = {
@@ -10,9 +12,9 @@ def mostra_info_categoria(categoria):
         "Trasporto": "Informazioni sul trasporto: modalità, sicurezza e impatto ambientale."
     }
     
-    if categoria in descrizioni:
-        print(f"\n📌 Categoria selezionata: {categoria}")
-        print(descrizioni[categoria])
+    if categoria == "Incidenti":
+        # se scelgo Incidenti → lancio il grafico
+        mostra_incidenti()
     else:
         print("Scelta non valida!\n")
 
