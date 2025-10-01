@@ -3,6 +3,9 @@ import tkinter as tk
 from Incidenti_marittimi import mostra_incidenti# 🔗 import della funzione dal secondo file
 from suicidi import mostra_suicidi
 from inquinamento_marittimo import mostra_inquinamento
+from consumo_marittimo import mostra_consumo
+from tecnologie import mostra_tecnologie
+from trasporto_marittimo import mostra_modelli_marittimi
 
 descrizioni = {
     "Incidenti": "Informazioni sugli incidenti: statistiche, prevenzione e rischi.",
@@ -10,7 +13,7 @@ descrizioni = {
     "Inquinamento": "Informazioni sull'inquinamento: impatto ambientale e misure di riduzione.",
     "Consumo": "Informazioni sul consumo: risorse, abitudini e sostenibilità.",
     "Tecnologie": "Informazioni sulle tecnologie: innovazione, diffusione e impatti sociali.",
-    "Trasporto": "Informazioni sul trasporto: modalità, sicurezza e impatto ambientale."
+    "Modelli di Trasporto": "Informazioni sul trasporto: modalità, sicurezza e impatto ambientale."
 }
 
 def mostra_pagina(categoria):
@@ -25,6 +28,18 @@ def mostra_pagina(categoria):
     if categoria == "Inquinamento":
         # se scelgo Incidenti → lancio il grafico
         mostra_inquinamento()
+        return
+    if categoria == "Consumo":
+        # se scelgo Incidenti → lancio il grafico
+        mostra_consumo()
+        return
+    if categoria == "Tecnologie":
+        # se scelgo Incidenti → lancio il grafico
+        mostra_tecnologie()
+        return
+    if categoria == "Modelli di Trasporto":
+        # se scelgo Incidenti → lancio il grafico
+        mostra_modelli_marittimi()
         return
 
     testo = descrizioni[categoria]
@@ -67,6 +82,15 @@ def menù_categorie():
             mostra_pagina(categoria)
         elif scelta in map(str, range(3, len(categorie)+3)):
             categoria = categorie[int(scelta)-3]
+            mostra_pagina(categoria)
+        elif scelta in map(str, range(4, len(categorie)+4)):
+            categoria = categorie[int(scelta)-4]
+            mostra_pagina(categoria)
+        elif scelta in map(str, range(5, len(categorie)+5)):
+            categoria = categorie[int(scelta)-5]
+            mostra_pagina(categoria)
+        elif scelta in map(str, range(6, len(categorie)+6)):
+            categoria = categorie[int(scelta)-6]
             mostra_pagina(categoria)
         else:
             print("Scelta non valida, riprova!")

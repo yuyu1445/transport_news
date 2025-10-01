@@ -3,6 +3,9 @@ import tkinter as tk
 from incidenti_ferroviari import mostra_incidenti
 from suicidi import mostra_suicidi
 from inquinamento_ferroviario import mostra_inquinamento
+from consumo_ferroviario import mostra_consumo
+from tecnologie import mostra_tecnologie
+from trasporto_ferroviario import mostra_modelli_ferroviari
 
 def mostra_info_categoria(categoria):
     descrizioni = {
@@ -11,7 +14,7 @@ def mostra_info_categoria(categoria):
         "Inquinamento": "Informazioni sull'inquinamento: impatto ambientale e misure di riduzione.",
         "Consumo": "Informazioni sul consumo: risorse, abitudini e sostenibilità.",
         "Tecnologie": "Informazioni sulle tecnologie: innovazione, diffusione e impatti sociali.",
-        "Trasporto": "Informazioni sul trasporto: modalità, sicurezza e impatto ambientale."
+        "Modelli di Trasporto": "Informazioni sul trasporto: modalità, sicurezza e impatto ambientale."
     }
     
     if categoria == "Incidenti":
@@ -23,12 +26,21 @@ def mostra_info_categoria(categoria):
     if categoria == "Inquinamento":
         # se scelgo Incidenti → lancio il grafico
         mostra_inquinamento()
+    if categoria == "Consumo":
+        # se scelgo Incidenti → lancio il grafico
+        mostra_consumo()
+    if categoria == "Tecnologie":
+        # se scelgo Incidenti → lancio il grafico
+        mostra_tecnologie()
+    if categoria == "Modelli di Trasporto":
+        # se scelgo Incidenti → lancio il grafico
+        mostra_modelli_ferroviari()
     else:
         print("Scelta non valida!\n")
 
 
 def menù_categorie2():
-    categorie = ["Incidenti", "Suicidi", "Inquinamento", "Consumo", "Tecnologie", "Trasporto"]
+    categorie = ["Incidenti", "Suicidi", "Inquinamento", "Consumo", "Tecnologie", "Modelli di Trasporto"]
     
     while True:
         print("\n===== Menù Categorie =====")
@@ -49,6 +61,15 @@ def menù_categorie2():
             mostra_info_categoria(categoria)
         elif scelta in map(str, range(3, len(categorie)+3)):
             categoria = categorie[int(scelta)-3]
+            mostra_info_categoria(categoria)
+        elif scelta in map(str, range(4, len(categorie)+4)):
+            categoria = categorie[int(scelta)-4]
+            mostra_info_categoria(categoria)
+        elif scelta in map(str, range(5, len(categorie)+5)):
+            categoria = categorie[int(scelta)-5]
+            mostra_info_categoria(categoria)
+        elif scelta in map(str, range(6, len(categorie)+6)):
+            categoria = categorie[int(scelta)-6]
             mostra_info_categoria(categoria)
         else:
             print("Scelta non valida, riprova!")
