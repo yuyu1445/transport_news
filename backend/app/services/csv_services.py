@@ -20,7 +20,7 @@ def import_csv_to_db(csv_path: str):
 
         # Itera sulle righe e aggiungi al DB
         for _, row in df.iterrows():
-            ship = Ship(
+            ship = marittimo(
                 name=row.get("name"),      # nome colonna nel CSV
                 emissions=row.get("emissions")  # nome colonna nel CSV
             )
