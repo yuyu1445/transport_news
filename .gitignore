@@ -1,3 +1,9 @@
 .env
 .venv
 ./venv/
+.db/db_security_data/
+*.sock
+*.pid
+*.err
+*.ibd
+*.ib_logfile*
