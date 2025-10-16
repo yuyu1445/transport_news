@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transport News</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">Transport News</div>
+    <nav class="nav-buttons">
+      <a href="home.html"><button class="dropbtn">Home</button></a>
+      <div class="dropdown">
+        <button class="dropbtn">Menu</button>
+        <div class="dropdown-content">
+          <a href="menu.html"> Tipo di incidente</a>
+          <a href="chisiamo.html">Chi siamo</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="content">
+    <h2>Benvenuto!</h2>
+    <p>Questa è il menù  di selezione di Transport News.</p>
+
+    <!-- SEZIONE FOTO -->
+    <section class="photo-section">
+      <h3>Seleziona il tipo di incidente</h3>
+      <div class="photo-container">
+        <div class="photo-card">
+          <a href="ferroviario.html">
+          <img src="immagini/Treno.jpg" alt="Treno" style=cursor:pointer;>
+          </a>
+          <p>Ferroviario</p>
+        </div>
+        <div class="photo-card">
+          <img src="immagini/Aereo.jpg" alt="Aereo">
+          <p>Aereo</p>
+        </div>
+        <div class="photo-card">
+          <img src="immagini/Nave.jpg" alt="Autobus">
+          <p>Marittimo</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>© 2025 Transport News Web App</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
