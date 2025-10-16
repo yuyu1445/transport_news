@@ -186,6 +186,9 @@
   </footer>
 
   <script>
+
+    const API_URL = "mysql+mysqlconnector://TRANSPORT_NEWS_USER:DPALSEMSND2019%40@127.0.0.1:3306/TRANSPORT_NEWS_DB";
+
     const ctx = document.getElementById('incidentChart').getContext('2d');
     const data = {
       Italia: { ferroviario: [12, 10, 14, 8, 9], },
@@ -237,6 +240,9 @@
     document.getElementById('typeSelect').addEventListener('change', updateChart);
 
     updateChart();
+
+
+    
   </script>
 </body>
 </html>
