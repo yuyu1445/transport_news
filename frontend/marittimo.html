@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Statistiche Incidenti - Transport News</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f7f7f7;
+    }
+
+    header.navbar {
+      background-color: #0076d6;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 1.2em;
+    }
+
+    .nav-buttons a, .dropbtn {
+      color: #0076d6;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px 10px;
+      text-decoration: none;
+      font-size: 1em;
+    }
+
+    .main-content {
+      display: flex;
+      flex-direction: row;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    /* COLONNA SINISTRA */
+   .sidebar {
+  flex: 0 0 250px;
+  background-color: #ffffff;
+  color: #0076d6;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 0 5px #ffffff1a;
+  height: fit-content;
+  border: 5px solid #0076d6;
+}
+
+    .sidebar label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .sidebar select {
+      width: 100%;
+      margin-top: 5px;
+      padding: 5px;
+      border-radius: 6px;
+    }
+
+    /* SEZIONE DESTRA */
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    canvas {
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px;
+      max-width: 100%;
+      height: 500px !important; /* più piccolo */
+      border: 5px solid #0076d6;
+    }
+
+    table {
+      width: 100%;
+      background: #fff;
+      border-collapse: collapse,#0076d6;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border-bottom: 1px solid #ddd;
+      text-align: center;
+      padding: 8px;
+    }
+
+    th {
+      background: #0076d6;
+      color: white;
+    }
+
+    .btn-indietro {
+      background-color: #0076d6;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      display: block;        /* lo forza su una nuova riga */
+      margin-left: 0;        /* tutto a sinistra */
+      margin-top: 0px;    
+    }
+
+    .btn-indietro:hover {
+      background-color: #0056b3;
+    }
+
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="logo">Transport News</div>
+    <nav class="nav-buttons">
+      <a href="home.html"><button class="dropbtn">Home</button></a>
+
+      <!-- MENU A TENDINA -->
+      <div class="dropdown">
+        <button class="dropbtn">Menu</button>
+        <div class="dropdown-content">
+          <a href="menu.html">Tipo di incidente</a>
+          <a href="chisiamo.html">Chi siamo</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main>
+
+    <button onclick="window.history.back()" class="btn-indietro">← Indietro</button>
+    <section class="intro" style="padding: 20px;">
+      <h1>Statistiche sugli incidenti marittimi</h1>
+      <p>Seleziona i parametri nella colonna a sinistra per aggiornare grafico e tabella.</p>
+    </section>
+
+    <div class="main-content">
+      <!-- COLONNA SINISTRA -->
+      <aside class="sidebar">
+        <label for="countrySelect">Paesi:</label>
+        <select id="countrySelect" multiple size="7">
+          <option value="Italia" selected>Italia</option>
+          <option value="Francia">Francia</option>
+          <option value="Germania">Germania</option>
+          <option value="Spagna">Spagna</option>
+          <option value="Svezia">Svezia</option>
+          <option value="Croazia">Croazia</option>
+          <option value="Belgio">Belgio</option>
+        </select>
+
+        <label for="typeSelect">Tipo di incidente:</label>
+        <select id="typeSelect">
+          <option value="Infortuni" selected>Infortuni</option>
+          <option value="Morti">Morti</option>
+        </select>
+      </aside>
+
+      <!-- CONTENUTO DESTRA -->
+      <div class="content">
+        <section class="chart-section">
+          <canvas id="incidentChart"></canvas>
+        </section>
+
+        <section class="table-section">
+          <h3>Dati numerici</h3>
+          <table id="dataTable">
+            <thead>
+              <tr>
+                <th>Anno</th>
+                <th>Paese</th>
+                <th>Tipo</th>
+                <th>Incidenti</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <small>© 2025 Transport News Web App</small>
+  </footer>
+
+  <script>
+
+    const API_URL = "mysql+mysqlconnector://TRANSPORT_NEWS_USER:DPALSEMSND2019%40@127.0.0.1:3306/TRANSPORT_NEWS_DB";
+
+    const ctx = document.getElementById('incidentChart').getContext('2d');
+    const data = {
+      Italia: { marittimo: [12, 10, 14, 8, 9], },
+      Francia: { marittimo: [8, 7, 6, 9, 10],},
+      Germania: { marittimo: [10, 11, 9, 12, 13],},
+      Spagna: { marittimo: [9, 8, 10, 7, 6],},
+      Svezia: { marittimo: [5, 6, 5, 4, 3],},
+      Croazia: { marittimo: [5, 6, 5, 4, 3],},
+      Belgio: { marittimo: [5, 6, 5, 4, 3],},
+    };
+    const years = [2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021, 2022, 2023, 2024, 2025];
+
+    const chart = new Chart(ctx, {
+      type: 'line',
+      data: { labels: years, datasets: [] },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom' },
+          title: { display: false },
+        },
+      },
+    });
+
+    function updateChart() {
+      const selectedCountries = Array.from(document.getElementById('countrySelect').selectedOptions).map(o => o.value);
+      const selectedType = document.getElementById('typeSelect').value;
+      chart.data.datasets = selectedCountries.map(country => ({
+        label: `${country} (${selectedType})`,
+        data: data[country][selectedType],
+        fill: false,
+        borderWidth: 2,
+      }));
+      chart.update();
+
+      // aggiorna tabella
+      const tbody = document.querySelector('#dataTable tbody');
+      tbody.innerHTML = '';
+      selectedCountries.forEach(country => {
+        years.forEach((year, i) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${year}</td><td>${country}</td><td>${selectedType}</td><td>${data[country][selectedType][i]}</td>`;
+          tbody.appendChild(tr);
+        });
+      });
+    }
+
+    document.getElementById('countrySelect').addEventListener('change', updateChart);
+    document.getElementById('typeSelect').addEventListener('change', updateChart);
+
+    updateChart();
+
+
+    
+  </script>
+</body>
+</html>
