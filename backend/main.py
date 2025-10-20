@@ -1,36 +1,46 @@
-from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-import mysql.connector
-from mysql.connector import Error
-import urllib.parse
+from flask import Flask, render_template, jsonify, request
+import psycopg2
 
-app = FastAPI()
+app = Flask(__name__)
 
-# Abilita richieste dal frontend
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],  # in produzione, specifica il dominio del frontend
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# 🔗 Connessione al DB Docker
+def get_connection():
+    return psycopg2.connect(
+        host="localhost",      # o il nome del container se usi docker-compose
+        port="3306",
+        database="TRANSPORT_NEWS_DB",
+        user="TRANSPORT_NEWS_USER",
+        password="DPALSEMSND2019@"
+    )
 
-# Funzione di connessione a MySQL
-def get_db_connection():
-    try:
-        conn = mysql.connector.connect(
-            host="localhost",
-            user="TRANSPORT_NEWS_USER",
-            password="DPALSEMSND2019@",
-            database="TRANSPORT_NEWS_DB"
-        )
-        password_encoded = urllib.parse.quote_plus(password)
-        conn_str = f"mysql+pymysql://{user}:{password_encoded}@{host}:{port}/{dbname}"
-        print(f"Connessione a: {conn_str}")
+@app.route('/')
+def home():
+    return render_template('index.html')
 
-        
-        return conn
-    except Error as e:
-        print("Errore di connessione:", e)
-        raise HTTPException(status_code=500, detail="Errore connessione DB")
+@app.route('/api/items', methods=['GET'])
+def get_items():
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("SELECT nome FROM db;")
+    rows = cur.fetchall()
+    cur.close()
+    conn.close()
+    items = [r[0] for r in rows]
+    return jsonify(items)
 
+@app.route('/api/items', methods=['POST'])
+def add_item():
+    data = request.get_json()
+    nome = data['item']
+
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("INSERT INTO db (nome) VALUES (%s);", (nome,))
+    conn.commit()
+    cur.close()
+    conn.close()
+
+    return jsonify({"message": "Elemento aggiunto"}), 201
+
+if __name__ == '__main__':
+    app.run(debug=True)

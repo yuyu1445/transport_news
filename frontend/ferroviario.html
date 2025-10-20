@@ -106,6 +106,24 @@
       color: white;
     }
 
+
+    .btn-indietro {
+      background-color: #0076d6;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      display: block;        /* lo forza su una nuova riga */
+      margin-left: 0;        /* tutto a sinistra */
+      margin-top: 0px;    
+    }
+
+    .btn-indietro:hover {
+      background-color: #0056b3;
+    }
+
   </style>
 </head>
 
@@ -126,7 +144,11 @@
     </nav>
   </header>
   <main>
+
+   <button onclick="window.history.back()" class="btn-indietro">← Indietro</button>
+    
     <section class="intro" style="padding: 20px;">
+      
       <h1>Statistiche sugli incidenti ferroviari</h1>
       <p>Seleziona i parametri nella colonna a sinistra per aggiornare grafico e tabella.</p>
     </section>
