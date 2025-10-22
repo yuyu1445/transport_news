@@ -5,6 +5,7 @@ from backend.db import engine
 from backend.routes import aereo
 from backend.routes import ferroviario
 from backend.routes import marittimo
+from backend.db import get_db  
 
 models.Base.metadata.create_all(bind=engine)
 
