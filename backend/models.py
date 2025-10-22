@@ -4,11 +4,13 @@ from backend.db import Base
 class incidenti_aerei(Base):
     __tablename__ = "incidenti_aerei"
 
-    id = Column(Integer, primary_key=True, index=True)
+
+    
+    numero = Column(String(100), primary_key=True)
     tipo_di_vittima = Column(String(100), nullable=True)
     paese = Column(String(100), nullable=True)
     anno= Column(Date, nullable=True)
-    numero = Column(String(100), nullable=True)  
+   
 
 
 class incidenti_ferroviari(Base):

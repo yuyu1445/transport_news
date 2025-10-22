@@ -1,5 +1,23 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from backend.db import SessionLocal
+from backend.services.services_aereo import get_all_aereo, aereiCreate
+
+db = SessionLocal()
+try:
+    
+    aerei = get_all_aereo(db)
+    print(aerei)
+
+    nuovo = aereiCreate({
+        "paese": "Italia",
+        "tipo_di_vittima": "Pilota",
+        "numero": "123",
+        "anno": "2025-01-01"
+    }, db)
+    print(nuovo)
+finally:
+    db.close()
 
 # importa i router
 from backend.routes.aereo import router as incidenti_aerei_router

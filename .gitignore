@@ -1,5 +1,5 @@
 .env
-.venv
+venvv/
 ./venv/
 .db/db_security_data/
 *.sock

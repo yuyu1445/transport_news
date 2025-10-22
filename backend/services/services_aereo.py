@@ -1,6 +1,10 @@
 import pandas as pd
 from sqlalchemy import create_engine
 import urllib.parse
+from sqlalchemy.orm import Session
+from backend.models import incidenti_aerei
+
+
 
 def main():
 
@@ -54,6 +58,42 @@ def main():
         print("Dati inseriti con successo nella tabella 'incidenti_aerei'")
     except Exception as e:
         print(f"Errore durante l'inserimento dei dati: {e}")
+
+def get_all_aereo(db: Session):
+    """Restituisce tutti i record della tabella incidenti_aerei."""
+    return db.query(incidenti_aerei).all()
+
+
+from datetime import datetime
+
+def aereiCreate(aereo_data, db: Session):
+    # Se 'anno' è una stringa, convertirla in datetime.date
+    if isinstance(aereo_data, dict):
+        anno_val = aereo_data.get("anno")
+        if isinstance(anno_val, str):
+            anno_val = datetime.strptime(anno_val, "%Y-%m-%d").date()
+        nuovo_aereo = incidenti_aerei(
+            numero=aereo_data["numero"],
+            tipo_di_vittima=aereo_data.get("tipo_di_vittima"),
+            paese=aereo_data.get("paese"),
+            anno=anno_val
+        )
+    else:
+        anno_val = aereo_data.anno
+        if isinstance(anno_val, str):
+            anno_val = datetime.strptime(anno_val, "%Y-%m-%d").date()
+        nuovo_aereo = incidenti_aerei(
+            numero=aereo_data.numero,
+            tipo_di_vittima=aereo_data.tipo_di_vittima,
+            paese=aereo_data.paese,
+            anno=anno_val
+        )
+
+    db.add(nuovo_aereo)
+    db.commit()
+    db.refresh(nuovo_aereo)
+    return nuovo_aereo
+
 
 if __name__ == "__main__":
         main()
