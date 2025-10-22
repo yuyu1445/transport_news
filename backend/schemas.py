@@ -14,8 +14,7 @@ class incidenti_aerei(aereiBase):
     id: int
 
     class Config:
-        orm_mode = True
-
+        from_attributes = True
 
 class treniBase(BaseModel):
     paese: str
@@ -30,7 +29,7 @@ class incidenti_ferroviari(treniBase):
     id: int
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 class naveBase(BaseModel):
     paese: str
@@ -45,4 +44,4 @@ class incidenti_marittimi(naveBase):
     id: int
 
     class Config:
-        orm_mode = True        
+        from_attributes = True        
