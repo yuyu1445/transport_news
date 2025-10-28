@@ -1,8 +1,0 @@
-streamlit
-fastapi
-pandas
-matplotlib
-tk
-uvicorn
-SQLAlchemy
-pymysql
