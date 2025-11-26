@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, Date, ForeignKey
-from db import Base
+from backend.db import Base
 
 
 class IncidenteFerroviario(Base):

@@ -1,10 +1,19 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+# Import DB
+from backend.db import Base, engine
+# Import models so metadata is populated before create_all
+import backend.modello  # noqa: F401
+
+# CREA LE TABELLE SE NON ESISTONO
+# ============================
+Base.metadata.create_all(bind=engine)
+
 # Import delle route
-from routes_incidenti_ferroviari import router as router_ferroviari
-from routes_incidenti_marittimi import router as router_marittimi
-from routes_incidenti_aerei import router as router_aerei
+from backend.routes.routes_incidenti_ferroviari import router as router_ferroviari
+from backend.routes.routes_incidenti_marittimi import router as router_marittimi
+from backend.routes.routes_incidenti_aerei import router as router_aerei
 
 app = FastAPI(
     title="Transport News API",

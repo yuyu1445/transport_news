@@ -1,0 +1,6 @@
+fastapi
+pandas
+uvicorn
+SQLAlchemy
+pymysql
+cryptography

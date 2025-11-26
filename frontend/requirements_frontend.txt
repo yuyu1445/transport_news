@@ -1,0 +1,6 @@
+streamlit
+fastapi
+pandas
+matplotlib
+plotly
+

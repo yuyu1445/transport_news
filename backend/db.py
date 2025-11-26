@@ -1,28 +1,29 @@
-# backend/app/db.py
+import os
 from urllib.parse import quote_plus
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
-# Credenziali MySQL direttamente nel codice
-MYSQL_USER = "TRANSPORT_NEWS_USER"
-MYSQL_PASSWORD = quote_plus("DPALSEMSND2019@")
-MYSQL_HOST = 'localhost'
-MYSQL_PORT = "3306"
-MYSQL_DB = "TRANSPORT_NEWS_DB"
+# Read DB settings from env, with defaults matching docker-compose
+MYSQL_USER = os.getenv("DB_USER", "TRANSPORT_NEWS_USER")
+MYSQL_PASSWORD = os.getenv("DB_PASSWORD", "DPALSEMSND2019@")
+MYSQL_HOST = os.getenv("DB_HOST", "database")
+MYSQL_PORT = os.getenv("DB_PORT", "3306")
+MYSQL_DB = os.getenv("DB_NAME", "TRANSPORT_NEWS_DB")
 
-# URL di connessione
-SQLALCHEMY_DATABASE_URL = f"mysql+pymysql://{MYSQL_USER}:{MYSQL_PASSWORD}@{MYSQL_HOST}:{MYSQL_PORT}/{MYSQL_DB}"
+# URL-escape password in case it contains special chars
+escaped_password = quote_plus(MYSQL_PASSWORD)
+SQLALCHEMY_DATABASE_URL = (
+    f"mysql+pymysql://{MYSQL_USER}:{escaped_password}@{MYSQL_HOST}:{MYSQL_PORT}/{MYSQL_DB}"
+)
+
 print(f"Connessione a: {SQLALCHEMY_DATABASE_URL}")
-# Crea engine SQLAlchemy
-engine = create_engine(SQLALCHEMY_DATABASE_URL )
-        
 
+engine = create_engine(SQLALCHEMY_DATABASE_URL)
 
-# Crea sessione per interagire con il DB
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
-# Base da cui ereditano tutti i modelli
 Base = declarative_base()
+
 
 def get_db():
     db = SessionLocal()
